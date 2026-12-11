@@ -1,16 +1,54 @@
 # 中国奶蛙 · 3D 模型
 
-一个卡通奶蛙角色的 3D 模型，用于实时渲染与二次创作。
+一个卡通奶蛙角色的 3D 模型。
 
 ## 模型信息
 
 | 项目 | 数值 |
 |---|---|
+| 文件 | `models/frog.glb`（需合并，见下） |
 | 面数 | 1,999,904 |
 | 顶点数 | 1,072,044 |
-| 贴图 | 3 张 |
+| 贴图 | 3 张（4K JPEG） |
 | 格式 | GLB（glTF 2.0，非 Draco） |
 | 体积 | 61.8 MB |
+
+## ⚠️ 下载后需要合并
+
+由于单次上传体积限制，模型被切成 3 卷存放：
+
+```
+models/
+├── frog.glb.part1   （约 19.6 MB）
+├── frog.glb.part2   （约 19.6 MB）
+└── frog.glb.part3   （约 19.6 MB）
+```
+
+**合并方法**（任选其一）：
+
+**方式一：用脚本（推荐）**
+
+```bash
+node scripts/merge-frog.mjs
+```
+
+脚本会按顺序拼接并自动校验 SHA-256。
+
+**方式二：命令行手动拼接**
+
+```bash
+# macOS / Linux
+cat models/frog.glb.part1 models/frog.glb.part2 models/frog.glb.part3 > models/frog.glb
+
+# Windows (PowerShell)
+cmd /c copy /b models\frog.glb.part1+models\frog.glb.part2+models\frog.glb.part3 models\frog.glb
+```
+
+合并后的完整文件 SHA-256：
+
+```
+d90370ae72877f717c88a01b0a04f5dbcc1d0fee4703eff9aabcda28a3081375
+```
 
 ## 使用方式
 
@@ -34,6 +72,10 @@ loader.load('models/frog.glb', (gltf) => {
 ```
 china-frog/
 ├── README.md
+├── scripts/
+│   └── merge-frog.mjs
 └── models/
-    └── frog.glb
+    ├── frog.glb.part1
+    ├── frog.glb.part2
+    └── frog.glb.part3
 ```
