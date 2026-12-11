@@ -1,5 +1,7 @@
 # 中国奶蛙 · 3D 模型
 
+![中国奶蛙](assets/frog-preview.png)
+
 一个卡通奶蛙角色的 3D 模型。
 
 ## 模型信息
@@ -72,6 +74,8 @@ loader.load('models/frog.glb', (gltf) => {
 ```
 china-frog/
 ├── README.md
+├── assets/
+│   └── frog-preview.png
 ├── scripts/
 │   └── merge-frog.mjs
 └── models/
